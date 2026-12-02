@@ -23,7 +23,10 @@
 - hip = host ip
 - gn = group name
 - kscfqdn = ksc server name    
-#### Used regular expressions: \bX="([^"]*)"
+#### Used regular expressions:
+```xml
+ \bX="([^"]*)"
+```
 (X is the respective header field)
 ### Message fields: 
 - Name= app name
