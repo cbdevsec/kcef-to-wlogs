@@ -2,67 +2,67 @@
 # Centralisation des événements de sécurité du système informatique
 
 ## Etapes de réalisation:
-    - Décision de port utiliser avec syslog: 514/tcp
-    - Port utilisée avec les syslog de fortinet firewall
-    - <logall>yes</logall>
-    - IP, port et protocol dans KSC settings: 
-    - Export to siem > IP, Port, Syslog, TCP
-    - Configuration des listes des événements à exporter (Device controls)
-    - Verification de flux de donees de ksc vers wazuh (wazuh-archive*)
-    - Exportation d’un échantillon pour construire le décodeur
-    - Construction du décodeur
-    - Integration dans wazuh
-    - Verification des resultats
+- Décision de port utiliser avec syslog: 514/tcp
+- Port utilisée avec les syslog de fortinet firewall
+- <logall>yes</logall>
+- IP, port et protocol dans KSC settings: 
+- Export to siem > IP, Port, Syslog, TCP
+- Configuration des listes des événements à exporter (Device controls)
+- Verification de flux de donees de ksc vers wazuh (wazuh-archive*)
+- Exportation d’un échantillon pour construire le décodeur
+- Construction du décodeur
+- Integration dans wazuh
+- Verification des resultats
 
 ## Construction du décodeur:
 ### Header fields: 
-    - et = event type id
-    - tdn = event type
-    - etdn = event name
-    - hdn = host
-    - hip = host ip
-    - gn = group name
-    - kscfqdn = ksc server name    
+- et = event type id
+- tdn = event type
+- etdn = event name
+- hdn = host
+- hip = host ip
+- gn = group name
+- kscfqdn = ksc server name    
 #### Used regular expressions: \bX="([^"]*)"
 (X is the respective header field)
 ### Message fields: 
-    - Name= app name
-    - Application Path= app_path
-    - User= user
-    - Component= component
+- Name= app name
+- Application Path= app_path
+- User= user
+- Component= component
 #### Used regular expressions:
-    - App_name: 
-    ```xml
-    (?:\s|\\n)Name\s*:\s*(.*?)(?=\\r\\n|$)
-    ``` 
-   - App_path: 
-    ```xml
-    (?:\s|\\n)Application\s+path\s*:\s*(.*?)(?=\\r\\n|$)
-    ```
-    - User: 
-    ```xml
-    (?:\s|\\n)User\s*:\s*(.*?)(?=\\r\\n|$)
-    ```
-    - Component: 
-    ```xml
-    (?:\s|\\n)Component\s*:\s*(.*?)(?=\\r\\n|$)
-    ```
+- App_name: 
+```xml
+(?:\s|\\n)Name\s*:\s*(.*?)(?=\\r\\n|$)
+``` 
+- App_path: 
+```xml
+(?:\s|\\n)Application\s+path\s*:\s*(.*?)(?=\\r\\n|$)
+```
+- User: 
+```xml
+(?:\s|\\n)User\s*:\s*(.*?)(?=\\r\\n|$)
+```
+- Component: 
+```xml
+(?:\s|\\n)Component\s*:\s*(.*?)(?=\\r\\n|$)
+```
 ### The rest of the message is written inside ksc.message as a field.
 #### Used regular expression: 
-    ```xml
-    \]\s(.+)$
-    ```
+```xml
+\]\s(.+)$
+```
 ## Intégration du décodeur dans wazuh:
 ```bash
 mv ksc_decoder.xml  /var/ossec/etc/decoders/decoder.xml
 systemctl restart wazuh-manager.service 
 ```
-Test avec une ligne de log avec 
+- Test avec une ligne de log avec 
 ```bash
 /var/ossec/bin/wazuh-logtest
 ```
-Output: 
-Lab:
+- Output: 
+- Lab:
 ```md
 **Phase 1: Completed pre-decoding.
        full event: '00000dd [event@23668 et="000000dd" tdn=
