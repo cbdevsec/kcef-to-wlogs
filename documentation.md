@@ -69,57 +69,56 @@ systemctl restart wazuh-manager.service
 ```md
 **Phase 1: Completed pre-decoding.
        full event: '00000dd [event@23668 et="000000dd" tdn=
-"Behavior Detection" etdn="Task started" hdn="HQ-DBD-L09" hi
-p="10.10.20.169" gn="Direction Business Déve loppement" kscf
-qdn="hq-inf-app"] Event type: Task started\r\nName: avp.exe\
+"Behavior Detection" etdn="Task started" hdn="****" hi
+p="X.X.X.X" gn="****" kscf
+qdn="****"] Event type: Task started\r\nName: ****.exe\
 r\nApplication path: C:\Program Files (×86) \Kaspersky Lab\K
-ES.14.1.0 \r\nUser: AUTORITE NT\Système (Initiator)\r\nCompo
+ES.14.1.0 \r\nUser: **** NT\****\r\nCompo
 nent: Behavior Detection\r\nResult description: Task started
 \r\nobject type: Subsystem\r\nobj ect name: Behavior Detecti
 on input. type: log @timestamp: Nov 30, 2026 @ 08:54:27.531
-location: 10.10.50.243 id: 1796025267.1424428256'
+location: X.X.X.X id: ****.****'
 
 **Phase 2: Completed decoding.
        name: 'ksc'
-       ksc.app_name: 'avp.exe'
+       ksc.app_name: '****.exe'
        ksc.app_path: 'C:\Program Files (×86) \Kaspersky Lab
 \KES.14.1.0 '
        ksc.component: 'Behavior Detection'
        ksc.event_name: 'Task started'
        ksc.event_type: 'Behavior Detection'
        ksc.event_type_id: '000000dd'
-       ksc.group: 'Direction Business Déve loppement'
-       ksc.host_ip: '10.10.20.169'
-       ksc.host_name: 'HQ-DBD-L09'
-       ksc.message: 'Event type: Task started\r\nName: avp.
+       ksc.group: '****'
+       ksc.host_ip: 'X.X.X.X'
+       ksc.host_name: '****'
+       ksc.message: 'Event type: Task started\r\nName: ****.
 exe\r\nApplication path: C:\Program Files (×86) \Kaspersky L
-ab\KES.14.1.0 \r\nUser: AUTORITE NT\Système (Initiator)\r\nC
+ab\KES.14.1.0 \r\nUser: **** NT\Système (Initiator)\r\nC
 omponent: Behavior Detection\r\nResult description: Task sta
 rted\r\nobject type: Subsystem\r\nobj ect name: Behavior Det
 ection input. type: log @timestamp: Nov 30, 2026 @ 08:54:27.
-531 location: 10.10.50.243 id: 1796025267.1424428256'
-       ksc.server_name: 'hq-inf-app'
-       ksc.user: 'AUTORITE NT\Système (Initiator)'
+531 location: X.X.X.X id: ****.****'
+       ksc.server_name: '****'
+       ksc.user: '**** NT\****'
 ```
 
 
 Entreprise:
 ```md
-:1 2026-11-30T07:52:25.000Z hq-dbd-109.tta.1ocal KES|11.0.0.
-0-8
-00000dd [event@23668 et="000000dd" tdn="Behavior Detection"
-etdn="Task started" hdn="HQ-DBD-L09" hip="10.10.20.169" gn="
-Direction Business Déve loppement" kscfqdn="hq-inf-app"] Eve
-nt type: Task started\r\nName: avp.exe\r\nApplication path:
-C:\Program Files (×86) \Kaspersky Lab\KES.14.1.0 \r\nUser: A
-UTORITE NT\Système (Initiator)\r\nComponent: Behavior Detect
-ion\r\nResult description: Task started\r\nobject type: Subs
-ystem\r\nobj ect name: Behavior Detection input. type: log @
-timestamp: Nov 30, 2026 @ 08:54:27.531 location: 10.10.50.24
-3 id: 1796025267.1424428256
+       full event: '00000dd [event@23668 et="000000dd" tdn=
+"Behavior Detection" etdn="Task started" hdn="****" hi
+p="X.X.X.X" gn="****" kscf
+qdn="****"] Event type: Task started\r\nName: ****.exe\
+r\nApplication path: C:\Program Files (×86) \Kaspersky Lab\K
+ES.14.1.0 \r\nUser: **** NT\****\r\nCompo
+nent: Behavior Detection\r\nResult description: Task started
+\r\nobject type: Subsystem\r\nobj ect name: Behavior Detecti
+on input. type: log @timestamp: Nov 30, 2026 @ 08:54:27.531
+location: X.X.X.X id: ****.****'
+
 **Phase 1: Completed pre-decoding.
-       full event: ':1 2026-11-30T07:52:25.000Z hq-dbd-109.
-tta.1ocal KES|11.0.0.0-8'
+       full event: ':1 2026-11-30T07:52:25.000Z ****.
+****.1ocal KES|11.0.0.0-8'
 
 **Phase 2: Completed decoding.
        No decoder matched.
