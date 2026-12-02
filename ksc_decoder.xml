@@ -1,0 +1,75 @@
+<decoder name="ksc">
+  <prematch type="pcre2">event@23668</prematch>
+</decoder>
+	
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">\bet="([^"]*)"</regex>
+  <order>ksc.event_type_id</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">\btdn="([^"]*)"</regex>
+  <order>ksc.event_type</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">\betdn="([^"]*)"</regex>
+  <order>ksc.event_name</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">\bhdn="([^"]*)"</regex>
+  <order>ksc.host_name</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">\bhip="([^"]*)"</regex>
+  <order>ksc.host_ip</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">\bgn="([^"]*)"</regex>
+  <order>ksc.group</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">\bkscfqdn="([^"]*)"</regex>
+  <order>ksc.server_name</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">(?:\s|\\n)Name\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <order>ksc.app_name</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">(?:\s|\\n)Application\s+path\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <order>ksc.app_path</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">(?:\s|\\n)User\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <order>ksc.user</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">(?:\s|\\n)Component\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <order>ksc.component</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">\]\s(.+)$</regex>
+  <order>ksc.message</order>
+</decoder>
