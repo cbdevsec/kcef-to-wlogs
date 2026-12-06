@@ -4,7 +4,9 @@
 ## Etapes de réalisation:
 - Décision de port utiliser avec syslog: 514/tcp
 - Port utilisée avec les syslog de fortinet firewall
-- <logall>yes</logall>
+```xml
+<logall>yes</logall>
+```
 - IP, port et protocol dans KSC settings: 
 - Export to siem > IP, Port, Syslog, TCP
 - Configuration des listes des événements à exporter (Device controls)
