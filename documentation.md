@@ -104,8 +104,3 @@ ection input. type: log @timestamp: Nov 30, 2026 @ 08:54:27.
 
 **Phase 3: rules.
 ```
-
-
-**Phase 2: Completed decoding.
-       No decoder matched.
-```
