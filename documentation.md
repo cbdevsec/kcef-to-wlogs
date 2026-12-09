@@ -67,7 +67,6 @@ systemctl restart wazuh-manager.service
 /var/ossec/bin/wazuh-logtest
 ```
 - Output: 
-- Lab:
 ```md
 **Phase 1: Completed pre-decoding.
        full event: '00000dd [event@23668 et="000000dd" tdn=
@@ -102,25 +101,10 @@ ection input. type: log @timestamp: Nov 30, 2026 @ 08:54:27.
 531 location: X.X.X.X id: ****.****'
        ksc.server_name: '****'
        ksc.user: '**** NT\****'
+
+**Phase 3: rules.
 ```
 
-
-Entreprise:
-```md
-       full event: '00000dd [event@23668 et="000000dd" tdn=
-"Behavior Detection" etdn="Task started" hdn="****" hi
-p="X.X.X.X" gn="****" kscf
-qdn="****"] Event type: Task started\r\nName: ****.exe\
-r\nApplication path: C:\Program Files (×86) \Kaspersky Lab\K
-ES.14.1.0 \r\nUser: **** NT\****\r\nCompo
-nent: Behavior Detection\r\nResult description: Task started
-\r\nobject type: Subsystem\r\nobj ect name: Behavior Detecti
-on input. type: log @timestamp: Nov 30, 2026 @ 08:54:27.531
-location: X.X.X.X id: ****.****'
-
-**Phase 1: Completed pre-decoding.
-       full event: ':1 2026-11-30T07:52:25.000Z ****.
-****.1ocal KES|11.0.0.0-8'
 
 **Phase 2: Completed decoding.
        No decoder matched.
