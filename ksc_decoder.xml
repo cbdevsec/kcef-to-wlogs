@@ -46,7 +46,7 @@
 
 <decoder name="ksc_fields">
   <parent>ksc</parent>
-  <regex type="pcre2">(?:\s|\\n)Name\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <regex type="pcre2">(?:\s|\\n)(?:Application|Name)\s*:\s*(.*?)(?=\\r\\n|$)</regex>
   <order>ksc.app_name</order>
 </decoder>
 
@@ -67,6 +67,110 @@
   <regex type="pcre2">(?:\s|\\n)Component\s*:\s*(.*?)(?=\\r\\n|$)</regex>
   <order>ksc.component</order>
 </decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">(?:\s|\\n)Object\s+name\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <order>ksc.object_name</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">(?:\s|\\n)Original\s+object\s+name\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <order>ksc.original_object_name</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">(?:\s|\\n)Object\s+version\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <order>ksc.object_version</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">(?:\s|\\n)Object\s+path\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <order>ksc.object_path</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">(?:\s|\\n)Vendor\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <order>ksc.vendor_name</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">(?:\s|\\n)SHA256\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <order>ksc.object_hash</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">(?:\s|\\n)KL\s+category\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <order>ksc.kl_category</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">(?:\s|\\n)KL\s+category\s+source\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <order>ksc.kl_category_source</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">(?:\s|\\n)Result\\Decision\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <order>ksc.result_decision</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">(?:\s|\\n)Rule\s+category\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <order>ksc.rule_category</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">(?:\s|\\n)Rule\s+type\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <order>ksc.rule_type</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">(?:\s|\\n)Device\s+category\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <order>ksc.device_category</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">(?:\s|\\n)Device\s+type/Bus\s+type\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <order>ksc.device_type</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">(?:\s|\\n)Device\s+ID\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <order>ksc.device_id</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">(?:\s|\\n)Device\s+VID/PID\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <order>ksc.device_vid</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">(?:\s|\\n)File\s+name\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <order>ksc.file_name</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">(?:\s|\\n)Result\\Operation\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <order>ksc.result_operation</order>
+</decoder>
+
+
 
 <decoder name="ksc_fields">
   <parent>ksc</parent>
