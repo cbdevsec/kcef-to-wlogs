@@ -166,4 +166,81 @@ filebeat test output
 ```
 
 - start services:
+```bash
+systemctl daemon-reload
+systemctl enable --now wazuh-manager
+systemctl enable --now filebeat
+```
 
+- check:
+```bash
+/var/ossec/bin/wazuh-control status
+tail -n 100 /var/ossec/logs/ossec.log
+```
+
+### upgrading wazuh dashboard:
+- stop dashboard service:
+```bash
+systemctl stop wazuh-dashboard
+```
+- upgrade:
+```bash
+apt-get install wazuh-dashboard
+```
+- reload and start services:
+```bash
+systemctl daemon-reload
+systemctl enable --now wazuh-dashboard
+```
+- check for version mismatch: (GUI)
+after clearing browser cache, Dashboard > Server management > status
+
+- hold packages for no unattended apt upgrades:
+```bash
+apt-mark hold wazuh-manager wazuh-indexer wazuh-dashboard filebeat
+```
+
+- check ossec.log for errors in custom integrations.
+
+## Upgrading agents:
+- agent ver must be lower or equal to manager ver
+- upgrade in waves
+- backup /var/ossec/etc & C:\Program Files (x86)\ossec-agent\ on critical machines
+
+- check agent versions:
+```bash
+/var/ossec/bin/agent_upgrade -l #on manager
+```
+or on dashboard: enpoints summary > filter by versions
+
+### remote upgrade from manager:
+```bash
+/var/ossec/bin/agent-control -lc #to list agents
+/var/ossec/bin/agent-upgrade -a AGENTNUMBER 
+
+#to update multiple agents at once:
+ids=$(/var/ossec/bin/agent-control -lc | grep -oP 'ID: \k[0-9]+' | grep -v '^000$')
+echo $ids
+/var/ossec/bin/agent-control -a $ids
+
+#or for a batch of 20 each:
+echo $ids | xargs -n 20 /var/ossec/bin/agent-control -a 
+
+#check:
+/var/ossec/bin/agent-upgrade -s
+```
+or can be sone in GUI in endpoint summary
+
+### on agent upgrades when needed:
+#### Linux:
+```bash
+apt-get update
+apt-geet install --only-upgrade wazuh-agent
+systemctl daemon-reload
+syatemctl restart wazuh-agent
+```
+#### Windows:
+```powershell
+msiexec.exe /i wazuh-agent-VERSION.msi /q
+NET START WazuhSvc
+```
