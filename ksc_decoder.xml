@@ -16,7 +16,7 @@
 
 <decoder name="ksc_fields">
   <parent>ksc</parent>
-  <regex type="pcre2">\bType\s*:\s*"([^"]*)"</regex>
+  <regex type="pcre2">(?:\s|\\n)Type\s*:\s*(.*?)(?=\\r\\n|$)</regex>
   <order>ksc.event_type</order>
 </decoder>
 
