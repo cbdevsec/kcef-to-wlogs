@@ -11,6 +11,12 @@
 <decoder name="ksc_fields">
   <parent>ksc</parent>
   <regex type="pcre2">\btdn="([^"]*)"</regex>
+  <order>ksc.event_type_string</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">\bType\s*:\s*"([^"]*)"</regex>
   <order>ksc.event_type</order>
 </decoder>
 
