@@ -83,9 +83,10 @@
 
 <decoder name="ksc_fields">
   <parent>ksc</parent>
-  <regex type="pcre2">(?:\s|\\n)(Object\s+name\s*:\s* | Object\s*:\s*)(.*?)(?=\\r\\n|$)</regex>
+  <regex type="pcre2">(?:\s|\\n)(?i:Object(?:\s+name)?)\s*:\s*(.*?)(?=\\r\\n|$)</regex>
   <order>ksc.object_name</order>
 </decoder>
+
 
 <decoder name="ksc_fields">
   <parent>ksc</parent>
