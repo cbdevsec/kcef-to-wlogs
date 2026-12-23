@@ -58,6 +58,12 @@
 
 <decoder name="ksc_fields">
   <parent>ksc</parent>
+  <regex type="pcre2">(?s)(?:\s|\\n|")Name\s*:\s*(.*?)(?=\\r\\n|"|$)(?:.*(?:\s|\\n)Name\s*:\s*(.*?)(?=\\r\\n|"|$))?</regex>
+  <order>ksc.app_name</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
   <regex type="pcre2">(?:\s|\\n)Application\s+path\s*:\s*(.*?)(?=\\r\\n|$)</regex>
   <order>ksc.app_path</order>
 </decoder>
@@ -97,7 +103,7 @@
 <decoder name="ksc_fields">
   <parent>ksc</parent>
   <regex type="pcre2">(?:\s|\\n)Database\s*release\s*date\s*:\s*(.*?)(?=\\r\\n|$)</regex>
-  <order>ksc.daabase_release_date</order>
+  <order>ksc.database_release_date</order>
 </decoder>
 
 <decoder name="ksc_fields">
@@ -198,7 +204,7 @@
 
 <decoder name="ksc_fields">
   <parent>ksc</parent>
-  <regex type="pcre2">(?:\s|\\n)Result\\Operation\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <regex type="pcre2">(?:\s|\\n)Result[^:]{0,20}:\s*(.*?)(?=\\r\\n|$)</regex>
   <order>ksc.result_operation</order>
 </decoder>
 
