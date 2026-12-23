@@ -126,7 +126,7 @@
 <decoder name="ksc_fields">
   <parent>ksc</parent>
   <regex type="pcre2">(?:\s|\\n)SHA256\s*:\s*(.*?)(?=\\r\\n|$)</regex>
-  <order>ksc.object_hash</order>
+  <order>ksc.object_SHA256</order>
 </decoder>
 
 <decoder name="ksc_fields">
