@@ -64,6 +64,13 @@
 
 <decoder name="ksc_fields">
   <parent>ksc</parent>
+  <regex type="pcre2">(?:\s|\\n)Process\s+ID\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <order>ksc.process_id</order>
+</decoder>
+
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
   <regex type="pcre2">(?:\s|\\n)User\s*:\s*(.*?)(?=\\r\\n|$)</regex>
   <order>ksc.user</order>
 </decoder>
@@ -76,8 +83,20 @@
 
 <decoder name="ksc_fields">
   <parent>ksc</parent>
-  <regex type="pcre2">(?:\s|\\n)Object\s+name\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <regex type="pcre2">(?:\s|\\n)(Object\s+name\s*:\s* | Object\s*:\s*)(.*?)(?=\\r\\n|$)</regex>
   <order>ksc.object_name</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">(?:\s|\\n)Reason\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <order>ksc.reason</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">(?:\s|\\n)Database\s*release\s*date\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <order>ksc.daabase_release_date</order>
 </decoder>
 
 <decoder name="ksc_fields">
@@ -108,6 +127,12 @@
   <parent>ksc</parent>
   <regex type="pcre2">(?:\s|\\n)SHA256\s*:\s*(.*?)(?=\\r\\n|$)</regex>
   <order>ksc.object_hash</order>
+</decoder>
+
+<decoder name="ksc_fields">
+  <parent>ksc</parent>
+  <regex type="pcre2">(?:\s|\\n)MD5\s*:\s*(.*?)(?=\\r\\n|$)</regex>
+  <order>ksc.object_MD5</order>
 </decoder>
 
 <decoder name="ksc_fields">
