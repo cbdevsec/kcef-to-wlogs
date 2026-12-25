@@ -1,6 +1,6 @@
 # Linking Wazuh to VirusTotal
 
-##Get a VirusTotal API key
+## Get a VirusTotal API key
 Sign up at virustotal and copy your API key from your profile. The free tier allows 4 requests/minute and 500/day
 
 ## secure the api key:
